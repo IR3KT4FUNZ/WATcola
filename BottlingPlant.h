@@ -9,8 +9,8 @@ _Task BottlingPlant {
 
 	Printer & prt;
 	NameServer & nameServer;
-	unsigned int numVendingMachines
-	unsigned maxShippedPerFlavour
+	unsigned int numVendingMachines;
+	unsigned maxShippedPerFlavour;
 	unsigned int maxStockPerFlavour;
 	unsigned int timeBetweenShipments;
 	unsigned int producedBottles[4];
@@ -23,8 +23,6 @@ _Task BottlingPlant {
 	BottlingPlant( Printer & prt, NameServer & nameServer, unsigned int numVendingMachines,
 		unsigned int maxShippedPerFlavour, unsigned int maxStockPerFlavour,
 		unsigned int timeBetweenShipments );
-
-	~BottlingPlant();
 
 	void getShipment( unsigned int cargo[] );
 };

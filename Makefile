@@ -3,7 +3,7 @@ OUTPUT := OUTPUT
 
 CXX = u++					# uC++ compiler
 #CXX = /u/cs343/cfa-cc/bin/cfa			# CFA compiler
-CXXFLAGS = -g -Wall -Wextra -multi -MMD ${OPT} -D"${VIMPL}" -D"${OUTPUT}" -D"${BCHECK}" # compiler flags
+CXXFLAGS = -g -Wall -Wextra -multi -MMD ${OPT} -D"${OUTPUT}" # compiler flags
 
 ifeq ("${OUTPUT}","NOOUTPUT")
 	CXXFLAGS += -nodebug

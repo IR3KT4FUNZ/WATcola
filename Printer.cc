@@ -21,7 +21,6 @@ void Printer::store(unsigned int col, char state, int value1, int value2) {
 
 	buffer[col].set = true;
 	buffer[col].state = state;
-	buffer[col].num_values = num_values;
 	buffer[col].value1 = value1;
 	buffer[col].value2 = value2;
 }

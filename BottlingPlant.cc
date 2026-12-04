@@ -4,7 +4,7 @@
 
 void BottlingPlant::main() {
 	prt.print(Printer::BottlingPlant, 'S');
-    Truck truck = new Truck(prt, nameServer, *this, numVendingMachines, maxStockPerFlavour345);
+    Truck* truck = new Truck(prt, nameServer, *this, numVendingMachines, maxStockPerFlavour);
 
     for (;;) {
         yield(timeBetweenShipments);
@@ -49,11 +49,9 @@ BottlingPlant::BottlingPlant( Printer & prt, NameServer & nameServer, unsigned i
 	timeBetweenShipments{timeBetweenShipments},
 	shutdown{false} { }
 
-BottlingPlant::~BottlingPlant() {}
-
 void BottlingPlant::getShipment( unsigned int cargo[] ) {
 	if (shutdown) {
-		_Throw Shutdown;
+		_Throw Shutdown();
 		return;
 	}
 
