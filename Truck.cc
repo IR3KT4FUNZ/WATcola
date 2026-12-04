@@ -41,7 +41,7 @@ void Truck::main() {
             PRINT( prt.print( Printer::Truck, 'P', countInventory() ); )
         } catch ( BottlingPlant::Shutdown& ) {
             PRINT( prt.print( Printer::Truck, 'E' ); )
-            return; 
+            break; 
         } // try 
 
         // loop through machines to restock 

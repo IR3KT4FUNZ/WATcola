@@ -5,7 +5,10 @@ Bank::Bank( unsigned int numStudents ) :
 		bankinfo{new StudentInfo[numStudents]},
 		sufficient{new uCondition[numStudents]} {}
 
-Bank::~Bank() {}
+Bank::~Bank() {
+	delete [] bankinfo; 
+	delete [] sufficient; 
+}
 
 void Bank::deposit( unsigned int id, unsigned int amount ) {
     bankinfo[id].balance += amount;

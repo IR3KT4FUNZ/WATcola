@@ -24,7 +24,7 @@ void VendingMachine::main() {
         try {
             _Accept( ~VendingMachine ) {
                 PRINT( prt.print( Printer::Vending, id, 'E' ); )
-                return; 
+                break; 
             } or _Accept( inventory ) {
                 _Accept ( ~VendingMachine ) {
                     PRINT( prt.print( Printer::Vending, id, 'E' ); )

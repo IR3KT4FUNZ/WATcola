@@ -1,4 +1,4 @@
-OPT := -O2
+OPT :=
 OUTPUT := OUTPUT
 
 CXX = u++					# uC++ compiler

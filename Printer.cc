@@ -12,7 +12,7 @@ unsigned int Printer::column(Kind kind, unsigned int lid) {
 		case Courier:
 			return NUM_SINGLE_COLS + numStudents + numVendingMachines + lid;
 		default:
-			return 0;
+			return kind;
 	}
 }
 

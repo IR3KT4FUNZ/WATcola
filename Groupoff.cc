@@ -6,7 +6,6 @@
 #else
 #define PRINT( stmt ) stmt
 #endif
-
 void Groupoff::main() {
     PRINT( prt.print( Printer::Groupoff, 'S' ); )
 
@@ -16,13 +15,12 @@ void Groupoff::main() {
 
     std::vector<unsigned int> studentIds( numStudents );                                                            // used to efficiently implement the random student generation
     for ( unsigned int i = 0; i < numStudents; i++ ) {
-        studentIds.push_back(i);
+        studentIds[ i ] = i;
     } // for 
 
     while ( studentRequests > 0 ) {
         _Accept( ~Groupoff ) {
-            PRINT( prt.print( Printer::Groupoff, 'E' ); )
-            return; 
+            break; 
         } _Else { 
             yield( groupoffDelay );
             unsigned int randomFutureIndex = prng( studentRequests );
