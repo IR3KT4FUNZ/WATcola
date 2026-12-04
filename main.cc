@@ -1,4 +1,14 @@
 #include <uC++.h>
+#include "config.h"
+#include <uPRNG.h> 
+#include "Printer.h" 
+#include "Bank.h" 
+#include "Parent.h" 
+#include "WATCardOffice.h" 
+#include "Groupoff.h" 
+#include "NameServer.h" 
+#include "VendingMachine.h" 
+#include "Student.h"
 
 // pgmain
 int main(int argc, char *argv[]) {

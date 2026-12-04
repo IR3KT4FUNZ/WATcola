@@ -3,6 +3,10 @@
 #include "Printer.h"
 
 _Monitor Printer {
+  public: 
+	enum Kind { Parent, Groupoff, WATCardOffice, NameServer, Truck, BottlingPlant, Student, Vending, Courier };
+
+  private: 
 	struct Cell {
 		bool set = false;
 		char state;
@@ -22,7 +26,6 @@ _Monitor Printer {
 	void flush();
 
 	public:
-		enum Kind { Parent, Groupoff, WATCardOffice, NameServer, Truck, BottlingPlant, Student, Vending, Courier };
 
 		Printer( unsigned int numStudents, unsigned int numVendingMachines, unsigned int numCouriers );
 		~Printer();

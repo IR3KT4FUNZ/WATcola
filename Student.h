@@ -8,7 +8,7 @@ _Task WATCardOffice;
 _Task Groupoff;
 
 _Task Student {
-	enum { WAT_CARD_START_AMT = 5; ADVERTISEMENT_DELAY = 4; }
+	enum { WAT_CARD_START_AMT = 5, ADVERTISEMENT_DELAY = 4, };
 
 	Printer & prt;
 	NameServer & nameServer;

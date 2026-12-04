@@ -1,4 +1,5 @@
 #include "Truck.h" 
+#include "VendingMachine.h"
 #include <algorithm> 
 
 #ifdef NOOUTPUT
