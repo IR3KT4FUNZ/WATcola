@@ -1,0 +1,11 @@
+Interesting cases list: 
+
+1. a courier loses a WATCard, so the student requests a new card from the office 
+2. a student doesn't have enough money to buy a soda initially, provoking a transfer, then student retries and succeeds
+3. a machine doesn't have a student's favourite soda, they go to next machine to try 
+4. a student gets their soda for free, and doesn't watch the advertisement. they get the soda but don't pay 
+5. the truck gets a flat tire
+6. the truck gets robbed (potentially with no soda)
+7. a student gets a giftcard from groupoff and then uses it over their WATCard when both have money
+8. a truck can't fully refill a vending machine, but still has soda leftover and keeps going to the next machine
+9. a courier tries to withdraw from the bank, but funds are initially insufficient. the courier waits for sufficient funds 

@@ -14,7 +14,7 @@ void Groupoff::main() {
         _Accept( giftCard );
     } // while 
 
-    std::vector<unsigned int> studentIds;                                                                           // used to efficiently implement the random student generation
+    std::vector<unsigned int> studentIds( numStudents );                                                            // used to efficiently implement the random student generation
     for ( unsigned int i = 0; i < numStudents; i++ ) {
         studentIds.push_back(i);
     } // for 
