@@ -1,11 +1,9 @@
 #pragma once
 
-#include "Student.h"
-
-_Monitor Printer;
-_Task NameServer;
-_Task WATCardOffice;
-_Task Groupoff;
+#include "Printer.h"
+#include "NameServer.h"
+#include "Groupoff.h"
+#include "WATCardOffice.h"
 
 _Task Student {
 	enum { WAT_CARD_START_AMT = 5, ADVERTISEMENT_DELAY = 4, };

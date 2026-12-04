@@ -2,6 +2,9 @@
 
 #include "NameServer.h"
 
+#include "Printer.h"
+#include "VendingMachine.h"
+
 _Monitor Printer;
 _Task VendingMachine;
 

@@ -32,6 +32,8 @@ void Printer::flush() {
 		if (buffer[i].set) last = i;
 	}
 
+	if (last == -1) return;
+
 	for (int i = 0; i <= last; i += 1) {
 		if (i != 0) cout << '\t';
 		if (!buffer[i].set) continue;
@@ -56,13 +58,13 @@ Printer::Printer( unsigned int numStudents, unsigned int numVendingMachines, uns
 
 	cout << "Parent\tGropoff\tWATOff\tNames\tTruck\tPlant";	// "gropoff"?
 	for (size_t i = 0; i < numStudents; i += 1) {
-		cout << "Stud" << i;
+		cout << "\tStud" << i;
 	}
 	for (size_t i = 0; i < numVendingMachines; i += 1) {
-		cout << "Mach" << i;
+		cout << "\tMach" << i;
 	}
 	for (size_t i = 0; i < numCouriers; i += 1) {
-		cout << "Cour" << i;
+		cout << "\tCour" << i;
 	}
 	cout << endl;
 

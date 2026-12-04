@@ -8,4 +8,6 @@ Interesting cases list:
 6. the truck gets robbed (potentially with no soda)
 7. a student gets a giftcard from groupoff and then uses it over their WATCard when both have money
 8. a truck can't fully refill a vending machine, but still has soda leftover and keeps going to the next machine
-9. a courier tries to withdraw from the bank, but funds are initially insufficient. the courier waits for sufficient funds 
+9. a courier tries to withdraw from the bank, but funds are initially insufficient. the courier waits for sufficient funds
+
+10. at least one of the students purchases only one bottle, only using a gift card
