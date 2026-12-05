@@ -9,20 +9,27 @@
 #include "NameServer.h" 
 #include "VendingMachine.h" 
 #include "Student.h"
+#include <iostream> 
 
 // pgmain
 int main(int argc, char *argv[]) {
 	const char *config_file = "soda.config";
 	int seed = -1;
 	int processors = 1;
+	struct cmd_error{}; 
 
-	// do wtv parsing here
 	try {
-		// wtv
+		switch ( argc ) {
+			case 4: if ( strcmp( argv[3], "d" ) != 0 && ( processors = convert( argv[3] ) ) <= 0 ) throw cmd_error();
+			case 3: if ( strcmp( argv[2], "d" ) != 0 && ( seed = convert( argv[2] ) ) <= 0 ) throw cmd_error();
+			case 2: if ( strcmp( argv[1], "d" ) != 0 ) config_file = argv[1];
+			case 1: break;                                            // use all defaults
+			default: throw cmd_error();
+		} // switch
 	} catch (...) {
-		// ....
+		std::cerr << "Usage: " << argv[0] << " [ config-file | 'd' (default file soda.config) [ seed (> 0) | 'd' (default random) [ processors (> 0) | 'd' (default 1) ] ] ]" << std::endl;
 		exit(EXIT_FAILURE);
-	}
+	} // try
 
 	if (seed != -1) set_seed(seed);
 
