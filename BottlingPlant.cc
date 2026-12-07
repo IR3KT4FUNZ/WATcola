@@ -11,8 +11,8 @@ void BottlingPlant::main() {
 
         // production run
         unsigned int total_bottles = 0;
-        for (size_t i = 0; i < 4; i += 1) {
-            producedBottles[i] = prng(maxShippedPerFlavour);
+        for (size_t i = 0; i < Flavours::NUM_OF_FLAVOURS; i += 1) {
+            producedBottles[i] = prng(maxShippedPerFlavour + 1);
             total_bottles += producedBottles[i];
         }
         // production run
