@@ -39,7 +39,6 @@ void Printer::flush() {
 		if (!buffer[i].set) continue;
 
 		cout << buffer[i].state;
-		// cout << buffer[i].value
 		if (buffer[i].value1 >= 0) cout << buffer[i].value1;
 		if (buffer[i].value2 >= 0) cout << ',' << buffer[i].value2;
 

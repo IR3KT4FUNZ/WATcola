@@ -3,13 +3,13 @@
 #include "BottlingPlant.h"
 
 void Student::main() {
-    unsigned int num_bottles = prng(1, maxPurchases);		// f
-    BottlingPlant::Flavours favourite_flavour = (BottlingPlant::Flavours)prng(BottlingPlant::Flavours::NUM_OF_FLAVOURS);	// g
+    unsigned int num_bottles = prng(1, maxPurchases);
+    BottlingPlant::Flavours favourite_flavour = (BottlingPlant::Flavours)prng(BottlingPlant::Flavours::NUM_OF_FLAVOURS);
 
     prt.print(Printer::Student, sid, 'S', favourite_flavour, num_bottles);
 
     WATCard::FWATCard fwat_card = cardOffice.create(sid, WAT_CARD_START_AMT);
-    WATCard::FWATCard fgift_card = groupoff.giftCard(sid); // sodaCost passed into ctor in pgmain
+    WATCard::FWATCard fgift_card = groupoff.giftCard(sid);
     
     VendingMachine *cur_machine = nameServer.getMachine(sid);
     prt.print(Printer::Student, sid, 'V', cur_machine->getId());
@@ -45,6 +45,7 @@ void Student::main() {
                 break;
             } catch (VendingMachine::Funds &) {
                 // SHOULD NOT BE A GIFT CARD
+                assert(!fgift_card.available() || cur_card != fgift_card());
                 fwat_card = cardOffice.transfer(sid, WAT_CARD_START_AMT + cur_machine->cost(), cur_card);
                 continue;
             } catch (VendingMachine::Stock &) {
