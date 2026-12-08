@@ -1,7 +1,8 @@
 Interesting cases list: 
 
 1. a courier loses a WATCard, so the student requests a new card from the office 
-2. a student doesn't have enough money to buy a soda initially, provoking a transfer, then student retries and succeeds
+2. a student doesn't have enough money to buy a soda initially, provoking a transfer, then
+student retries and succeeds
 config: 
 
 SodaCost				6	# Manufacturer Suggested Retail Price (MSRP) per bottle
@@ -71,35 +72,47 @@ R0,1                    E       E       E       E2,0    E
 ...
 
 Highlighting the important lines for case 1: 
-we see L0 for the courier, L for student 0, C0,5, meaning the courier loses the card, the student finds out, and then requests the watoffice for a new card:
+we see L0 for the courier, L for student 0, C0,5, meaning the courier loses the card, the
+student finds out, and then requests the watoffice for a new card:
                 C0,5            D0,23   P       L       R20     L0
 
-we see the courier takes the job from the watoffice for the replacement card, via the t0,5 message: 
+we see the courier takes the job from the watoffice for the replacement card, via the t0,5
+message:
 R0,3            W               P12     G12                     t0,5
 
 we see the replacement card funding job is done by the completion T0,5: 
 R0,2                            D0,7    P               R20     T0,5
 
-afterwards, we see from a subsequent line in the vending machine column F5 that the student's balance is now 5, in accordance with the new watcard. 
+afterwards, we see from a subsequent line in the vending machine column F5 that the
+student's balance is now 5, in accordance with the new watcard.
 R0,1            T0,11                   G16             F5
 
-showing the expected behaviour of a courier losing a student's watcard in accordance with the spec. 
+showing the expected behaviour of a courier losing a student's watcard in accordance with
+the spec.
 
 Highlighting the important lines for case 2: 
-we see from the F5 vending machine line that the student had insufficient funds to buy a soda, with only balance 5. then, from the T0,11 in the watcardoffice column, we see that the student requested 11$, which is the cost of a soda plus 5 as expected 
+we see from the F5 vending machine line that the student had insufficient funds to buy a
+soda, with only balance 5. then, from the T0,11 in the watcardoffice column, we see that
+the student requested 11$, which is the cost of a soda plus 5 as expected
 R0,1            T0,11                   G16             F5
 
 a courier picks up the job to transfer the 11$, as seen by the t0,11
                 W               P16                             t0,11
 
-the courier transfer succeeds, as seen by the T0,11 and then we see that the student succesfully bought the soda, via the vending machine column B0,4 and the student B0,10 line 
+the courier transfer succeeds, as seen by the T0,11 and then we see that the student
+succesfully bought the soda, via the vending machine column B0,4 and the student B0,10
+line
 R0,1                            P12     G12     B0,10   B0,4    T0,11
 
-showing the expected behaviour of a student trying to buy a soda, but not having enough funds initially. 
+showing the expected behaviour of a student trying to buy a soda, but not having enough
+funds initially.
 
-3. a machine doesn't have a student's favourite soda, they go to next machine to try, and cycles among vending machines until their specific soda appears
-4. a student gets their soda for free, and watches the advertisement. they get the soda but don't pay 
-5. the truck rotates through all the vending machines while it has soda, only stopping when it has rotated through all of them.
+3. a machine doesn't have a student's favourite soda, they go to next machine to try, and
+cycles among vending machines until their specific soda appears
+4. a student gets their soda for free, and watches the advertisement. they get the soda
+but don't pay
+5. the truck rotates through all the vending machines while it has soda, only stopping
+when it has rotated through all of them.
 config: 
 SodaCost				1	# Manufacturer Suggested Retail Price (MSRP) per bottle
 NumStudents				1	# number of students to create
@@ -196,16 +209,21 @@ R0,1                            E       E               E
 G0,10                   E                                       E
 
 Highlighting important rows for case 3: 
-the nameserver assigns student 0 vending machine 1 initially via N0,1, and the student selects vending machine 1, see V1: 
+the nameserver assigns student 0 vending machine 1 initially via N0,1, and the student
+selects vending machine 1, see V1:
 R0,3                    N0,1                    V1
 
 note that the student buys a soda from thsi vending machine, see B2,4: 
 R0,2                                    G1      B2,4            B2,0
 
-we then see the student request for a different vending machine from the name server, getting vending machine 0, and going to vending machine 0, see N0,0 and V0. The S2 from the vending machine indicates a lack of their favourite flavour after the one they just bought:
+we then see the student request for a different vending machine from the name server,
+getting vending machine 0, and going to vending machine 0, see N0,0 and V0. The S2 from
+the vending machine indicates a lack of their favourite flavour after the one they just
+bought:
                         N0,0    P1              V0              S2
 
-we go on to see the student alternate back and forth between the vending machines without making a purchase in these lines, illustrating the cycling among the vending machines:
+we go on to see the student alternate back and forth between the vending machines without
+making a purchase in these lines, illustrating the cycling among the vending machines:
                         N0,1    P2      G2      V1      S2 
 R0,1                    N0,0    R1      G0      V0      S2      S2
 R0,3                    N0,1    P0      P       V1
@@ -216,19 +234,32 @@ R0,1                    N0,1    D1,1    G3      V1      S2      R3
 until it eventually finally gets a bottle, as we see from A2:
 R0,1                            D1,1    G2      A2      A       R3
 
-illustrating the correct behaviour for a student trying to find their favourite flavour by looking at different vending machines.  
+illustrating the correct behaviour for a student trying to find their favourite flavour by
+looking at different vending machines.
 
 Highlighting important rows for case 4:
-Note that the above lines we highlighted for case 3 actually apply! The scenario ends by the student buying a bottle. We see from the A from the machine and the A2 from the student, that the machine allowed the student to get the soda for free from an ad, and we see that the student got the soda from watching the ad, as desired. We know they got it for free, because the last time we saw the student balance before the ad watch was: 
+Note that the above lines we highlighted for case 3 actually apply! The scenario ends by
+the student buying a bottle. We see from the A from the machine and the A2 from the
+student, that the machine allowed the student to get the soda for free from an ad, and we
+see that the student got the soda from watching the ad, as desired. We know they got it
+for free, because the last time we saw the student balance before the ad watch was:
 R0,2                                    G1      B2,4            B2,0
 
 and the next time after it was: 
                                                 B2,3
 
-The B2,4, A2, and B2,3 sequence clearly show that the ad watch soda didn't decrement the balance, as each soda cost 1$ and in buying 2 sodas, only 1$ was spent. due to the large groupoff delay in the config, there was no gift card at this time either, so we can confidently say our implementation worked for this case.  
+The B2,4, A2, and B2,3 sequence clearly show that the ad watch soda didn't decrement the
+balance, as each soda cost 1$ and in buying 2 sodas, only 1$ was spent. due to the large
+groupoff delay in the config, there was no gift card at this time either, so we can
+confidently say our implementation worked for this case.
 
 Highlighting important rows for case 5: 
-We see from the sequence of entries in the truck column here, that the truck started a delivery to machine 0, unsucessfully refilled it, then started a deliver to machine 1. It also unsuccessfully filled it, and ended that delivery still having bottles in the shipment. However, the next thing we see the truck do is pick up a shipment via P3, meaning it didn't continue trying any more vending machines even though it still had bottles, because it cycled through all of them, as expected. 
+We see from the sequence of entries in the truck column here, that the truck started a
+delivery to machine 0, unsucessfully refilled it, then started a deliver to machine 1. It
+also unsuccessfully filled it, and ended that delivery still having bottles in the
+shipment. However, the next thing we see the truck do is pick up a shipment via P3,
+meaning it didn't continue trying any more vending machines even though it still had
+bottles, because it cycled through all of them, as expected.
                                 d0,3                    r
                                 U0,1
                                 D0,3    P               R3
@@ -294,11 +325,14 @@ R0,3                    N0,1                    V1                              
 R0,3                            d3,8                    A3              A               r
 
 Highlighting important rows for Case 6:
-Note that when the truck gets a flat tire, the following should occur: a delivery is completed (output of Dv,r), and then 
-fix the tire (output of F). Further, since the truck will yield a certain number of times before fixing the tire, we can 
-expect the two outputs to be spaced apart by the outputs of other components. In the snippet provided above, after the 
-truck makes a delivery to vending machine 1 that results in 8 remaining in the shipment, we see that the truck then outputs
-F to indicate that a flat tire is fixed. As expected, there is a delay between indication of the delivery and the repair, most likely resulting in the 
+Note that when the truck gets a flat tire, the following should occur: a delivery is
+completed (output of Dv,r), and then fix the tire (output of F). Further, since the truck
+will yield a certain number of times before fixing the tire, we can expect the two outputs
+to be spaced apart by the outputs of other components. In the snippet provided above,
+after the truck makes a delivery to vending machine 1 that results in 8 remaining in the
+shipment, we see that the truck then outputs F to indicate that a flat tire is fixed. As
+expected, there is a delay between indication of the delivery and the repair, most likely
+resulting in the
 
 7. The truck gets robbed (potentially with no soda)
 Config:
@@ -313,7 +347,8 @@ GroupoffDelay           1000
 ParentalDelay           5
 NumCouriers             1
 
-Output snippet (lines 13-23 of the actual output, with column header kept for readability):
+Output snippet (lines 13-23 of the actual output, with column header kept for
+readability):
 Parent  Gropoff WATOff  Names   Truck   Plant   Stud0   Mach0   Mach1   Cour0
 ******* ******* ******* ******* ******* ******* ******* ******* ******* *******
                                 P1      G1      B0,4    B0,0
@@ -329,37 +364,42 @@ R0,1                            R1      G2
                                 P2
 
 Highlighting important rows for Case 7:
-Note that after every delivery to a vending machine, the truck can get robbed. When this happens, all the soda on the truck is
-taken and the truck stops delivering for that shipment, the same as if it ran out of soda. The snippet above shows two robberies
-in a row: one where the truck has no soda left, and one where it still has soda.
+Note that after every delivery to a vending machine, the truck can get robbed. When this
+happens, all the soda on the truck is taken and the truck stops delivering for that
+shipment, the same as if it ran out of soda. The snippet above shows two robberies in a
+row: one where the truck has no soda left, and one where it still has soda.
 
-For the first robbery, the truck picks up a shipment of 1 bottle and delivers it to vending machine 1, which leaves the
-truck with no soda, see D1,0:
+For the first robbery, the truck picks up a shipment of 1 bottle and delivers it to
+vending machine 1, which leaves the truck with no soda, see D1,0:
                                 P1      G1      B0,4    B0,0
                                 d1,1                            r
                                 U1,3
 R0,1                    N0,1    D1,0    P       V1      S0      R1
 
-we then see the truck get robbed even though it is empty. Thus R0 shows that 0 bottles were stolen, and the next thing the truck
-does is pick up the next shipment:
+we then see the truck get robbed even though it is empty. Thus R0 shows that 0 bottles
+were stolen, and the next thing the truck does is pick up the next shipment:
                                 R0      G1      B0,3            B0,0
                                 P1
 
-For the second robbery, the truck starts at vending machine 0 and tries to deliver its 1 bottle, but machine 0 already has
-the maximum of that flavour, so the truck still has 1 bottle after the delivery, indicated by output D0,1:
+For the second robbery, the truck starts at vending machine 0 and tries to deliver its 1
+bottle, but machine 0 already has the maximum of that flavour, so the truck still has 1
+bottle after the delivery, indicated by output D0,1:
                                 d0,1                    r
                                 U0,2
 R0,1                            D0,1    P               R2
 
-Since the truck started this cycle at machine 0 and still has soda, it would normally go on to machine 1 next . Instead,
-it outputs R1, meaning the truck was robbed of the 1 bottle it was carrying, and the next thing it does is pick up a new shipment
-(output P2) without visiting machine 1:
+Since the truck started this cycle at machine 0 and still has soda, it would normally go
+on to machine 1 next . Instead, it outputs R1, meaning the truck was robbed of the 1
+bottle it was carrying, and the next thing it does is pick up a new shipment (output P2)
+without visiting machine 1:
 R0,1                            R1      G2
                                 P2
 
-This shows that a robbery takes all the soda on the truck (whether that is 0 or more bottles) and ends the current delivery.
+This shows that a robbery takes all the soda on the truck (whether that is 0 or more
+bottles) and ends the current delivery.
 
-9. A courier tries to withdraw from the bank, but funds are initially insufficient, so the courier waits for sufficient funds
+9. A courier tries to withdraw from the bank, but funds are initially insufficient, so the
+courier waits for sufficient funds
 Config:
 SodaCost                5
 NumStudents             1
@@ -382,19 +422,23 @@ R0,3                    N0,0                    V0
 R0,1                    N0,1    P12             V1      S0              T0,5
 
 Highlighting important rows for Case 9:
-Note that every student's bank account initially starts at 0. We see the student ask the WATCard office for a new WATCard with 5 dollar (output C0,5), and the
-courier then picks up that job and starts the funds transfer (output t0,5). At this point, the only deposit to student 0 is R0,1 on
-the same row, so the account has at most 1 dolalr, which is not enough for the 5 dollar withdrawal:
+Note that every student's bank account initially starts at 0. We see the student ask the
+WATCard office for a new WATCard with 5 dollar (output C0,5), and the courier then picks
+up that job and starts the funds transfer (output t0,5). At this point, the only deposit
+to student 0 is R0,1 on the same row, so the account has at most 1 dolalr, which is not
+enough for the 5 dollar withdrawal:
                 C0,5    R0      S                                       S
 R0,1            W       R1              G12                             t0,5
 
-So the courier has to wait in the bank. We then see the parent deposit $3 (R0,3) and then 1 dollar (output R0,1) to student 0, and the
-courier finally completes the transfer (output T0,5) on the same row as the last deposit:
+So the courier has to wait in the bank. We then see the parent deposit $3 (R0,3) and then
+1 dollar (output R0,1) to student 0, and the courier finally completes the transfer
+(output T0,5) on the same row as the last deposit:
 R0,3                    N0,0                    V0
 R0,1                    N0,1    P12             V1      S0              T0,5
 
-The three deposits add up to exactly 5 dollars, so the courier could not have finished the withdrawal any earlier. This
-shows the courier waiting through multiple deposits until the account has enough money, as expected.
+The three deposits add up to exactly 5 dollars, so the courier could not have finished the
+withdrawal any earlier. This shows the courier waiting through multiple deposits until the
+account has enough money, as expected.
 
 10. At least one of the students purchases only one bottle, only using a gift card
 Config:
@@ -427,16 +471,18 @@ Highlighting important rows for Case 10:
 Student 0's favourite flavour is 0, and they want to buy exactly 1 bottle:
 S       S       S       S               S       S0,1    S2      S2
 
-we then see Groupoff give the student a $2 gift card (G0,2), and the courier also funds the student's WATCard with $5 (T0,5):
+we then see Groupoff give the student a $2 gift card (G0,2), and the courier also funds
+the student's WATCard with $5 (T0,5):
         G0,2    W                                                       t0,5
 R0,3    E               R1              G1
 R0,3                    N0,0    P1              V0                      T0,5
 
-Once the truck stocks vending machine 0 (D0,0, R1), the student buys their only bottle with the gift card (G0,0), and then
-ends having drunk 1 soda with 0 free sodas (E1,0):
+Once the truck stocks vending machine 0 (D0,0, R1), the student buys their only bottle
+with the gift card (G0,0), and then ends having drunk 1 soda with 0 free sodas (E1,0):
                                         G1      G0,0    B0,0
 R0,1                            E       E       E1,0
 
-The student never has a B entry, so the WATCard was never used, even though it had $5 on it. The student ends right after the
-one gift card purchase, and the rest of the output (not shown) has every task print E and the program end normally. This shows
-that a student who only buys one soda using the gift card is handled correctly, as expected.
+The student never has a B entry, so the WATCard was never used, even though it had $5 on
+it. The student ends right after the one gift card purchase, and the rest of the output
+(not shown) has every task print E and the program end normally. This shows that a student
+who only buys one soda using the gift card is handled correctly, as expected.

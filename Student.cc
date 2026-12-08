@@ -65,7 +65,7 @@ void Student::main() {
         }
     }
 
-    // for when u only buy once and use a gift card
+    // for when you only buy once and use a gift card
     try {
         delete fwat_card();
     } catch (WATCardOffice::Lost &) {}
