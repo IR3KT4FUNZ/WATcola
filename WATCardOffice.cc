@@ -23,7 +23,7 @@ void WATCardOffice::main() {
             } // for 
             PRINT( prt.print( Printer::WATCardOffice, 'E' ); ) 
             break; 
-        } or _Accept ( create, transfer ) {
+        } or _Accept ( create || transfer ) {
         } or _When ( !jobQueue.empty() ) _Accept ( requestWork ) {} // _Accept
     } // while 
 } // WATCardOffice::main 
