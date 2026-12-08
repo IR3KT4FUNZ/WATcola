@@ -14,7 +14,7 @@ _Task BottlingPlant {
 	unsigned int maxStockPerFlavour;
 	unsigned int timeBetweenShipments;
 	unsigned int producedBottles[4];
-	bool shutdown; // flag variable - how tf else do u
+	bool shutdown;
 
   public:
 	enum Flavours { BLACK_CHERRY, CREAM_SODA, ROOT_BEER, JAZZ_LIME, NUM_OF_FLAVOURS };	// flavours of soda (YOU DEFINE)
