@@ -334,7 +334,7 @@ shipment, we see that the truck then outputs F to indicate that a flat tire is f
 expected, there is a delay between indication of the delivery and the repair, most likely
 resulting in the
 
-9. A courier tries to withdraw from the bank, but funds are initially insufficient, so the
+7. A courier tries to withdraw from the bank, but funds are initially insufficient, so the
 courier waits for sufficient funds
 Config:
 SodaCost                5
@@ -357,7 +357,7 @@ R0,1            W       R1              G12                             t0,5
 R0,3                    N0,0                    V0
 R0,1                    N0,1    P12             V1      S0              T0,5
 
-Highlighting important rows for Case 9:
+Highlighting important rows for Case 7:
 Note that every student's bank account initially starts at 0. We see the student ask the
 WATCard office for a new WATCard with 5 dollar (output C0,5), and the courier then picks
 up that job and starts the funds transfer (output t0,5). At this point, the only deposit
@@ -376,7 +376,7 @@ The three deposits add up to exactly 5 dollars, so the courier could not have fi
 withdrawal any earlier. This shows the courier waiting through multiple deposits until the
 account has enough money, as expected.
 
-10. At least one of the students purchases only one bottle, only using a gift card
+8. At least one of the students purchases only one bottle, only using a gift card
 Config:
 SodaCost                2
 NumStudents             1
@@ -403,7 +403,7 @@ R0,1                            D0,0    P               R1
                                         G1      G0,0    B0,0
 R0,1                            E       E       E1,0
 
-Highlighting important rows for Case 10:
+Highlighting important rows for Case 8:
 Student 0's favourite flavour is 0, and they want to buy exactly 1 bottle:
 S       S       S       S               S       S0,1    S2      S2
 
